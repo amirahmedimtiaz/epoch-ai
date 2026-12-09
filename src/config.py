@@ -53,7 +53,7 @@ def _parse_receivers(raw: str) -> list[str]:
 class Settings:
     atom_feed_url: str = DEFAULT_ATOM_FEED_URL
     substack_feed_url: str = DEFAULT_SUBSTACK_FEED_URL
-    include_substack_brief: bool = True
+    include_substack_brief: bool = False
     alert_on_updates: bool = False
     max_item_age_days: int = 14
     max_items_per_run: int = 10
@@ -68,7 +68,7 @@ class Settings:
     openai_model: str = "gpt-5-nano"
     openai_reasoning_effort: str = "low"
     openai_max_input_chars: int = 16000
-    openai_max_output_tokens: int = 650
+    openai_max_output_tokens: int = 1500
     state_branch: str = "alert-state"
     state_file: str = "state.json"
     alerts_paused: bool = False
@@ -112,7 +112,7 @@ def load_settings(
     settings = Settings(
         atom_feed_url=_env_str("ATOM_FEED_URL", DEFAULT_ATOM_FEED_URL),
         substack_feed_url=_env_str("SUBSTACK_FEED_URL", DEFAULT_SUBSTACK_FEED_URL),
-        include_substack_brief=_env_bool("INCLUDE_SUBSTACK_BRIEF", True),
+        include_substack_brief=_env_bool("INCLUDE_SUBSTACK_BRIEF", False),
         alert_on_updates=_env_bool("ALERT_ON_UPDATES", False),
         max_item_age_days=_env_int("MAX_ITEM_AGE_DAYS", 14),
         max_items_per_run=_env_int("MAX_ITEMS_PER_RUN", 10),
@@ -127,7 +127,7 @@ def load_settings(
         openai_model=_env_str("OPENAI_MODEL", "gpt-5-nano"),
         openai_reasoning_effort=_env_str("OPENAI_REASONING_EFFORT", "low"),
         openai_max_input_chars=_env_int("OPENAI_MAX_INPUT_CHARS", 16000),
-        openai_max_output_tokens=_env_int("OPENAI_MAX_OUTPUT_TOKENS", 650),
+        openai_max_output_tokens=_env_int("OPENAI_MAX_OUTPUT_TOKENS", 1500),
         state_branch=_env_str("STATE_BRANCH", "alert-state"),
         state_file=_env_str("STATE_FILE", "state.json"),
         alerts_paused=_env_bool("ALERTS_PAUSED", False),

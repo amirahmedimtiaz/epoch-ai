@@ -4,12 +4,13 @@ Automated email alert service for new **Epoch AI** research publications, Data I
 
 ## Monitored Sources
 
-1. **Epoch AI Unified Atom Feed (`epoch_atom`)** — `https://epoch.ai/atom.xml`
+1. **Epoch AI Unified Atom Feed (`epoch_atom`)** — `https://epoch.ai/atom.xml` (enabled by default)
    - Covers Data Insights (`/data-insights/*`), Reports (`/publications/*`), Gradient Updates (`/gradient-updates/*`), Updates (`/latest/*`), Papers (`/MirrorCode`, `/frontiermath/*`, paper pages), Topic Overviews (`/publications/*-topic-overview`), and Epoch After Hours podcasts (`/epoch-after-hours/*`).
    - Full server-rendered Astro article text (including Data Insights `section-learn-more` Q&A/methodology, subtitles, and optional `arXiv` / `YouTube` links) is extracted directly from each page.
-2. **Epoch AI Substack (`epoch_substack`)** — `https://epochai.substack.com/feed` (enabled by default via `INCLUDE_SUBSTACK_BRIEF=true`)
+2. **Epoch AI Substack (`epoch_substack`)** — `https://epochai.substack.com/feed` (opt-in via `INCLUDE_SUBSTACK_BRIEF=true`, default `false`)
    - Strictly filtered to Substack-exclusive **The Epoch Brief** roundups so cross-posted `epoch.ai` articles never generate duplicate alerts.
    - Extracts full HTML directly from RSS `<content:encoded>` without extra HTTP fetches.
+   - Disabled by default because Substack's Cloudflare WAF blocks GitHub Actions datacenter runner IPs with HTTP 403 challenges; enable `INCLUDE_SUBSTACK_BRIEF=true` only for local/residential runs (or subscribe directly to *The Epoch Brief* via Substack email).
 
 ## Architecture & Reliability
 
@@ -57,13 +58,14 @@ python3 -m venv .venv
 - `ALERTS_PAUSED` — set to `true` to pause scheduled runs cleanly (manual `workflow_dispatch` still works for dry runs)
 - `OPENAI_MODEL` — default `gpt-5-nano`
 - `OPENAI_REASONING_EFFORT` — default `low`
+- `OPENAI_MAX_OUTPUT_TOKENS` — default `1500`
 - `OPENAI_BASE_URL` — optional OpenAI-compatible endpoint (e.g. OpenRouter)
-- `INCLUDE_SUBSTACK_BRIEF` — default `true`
+- `INCLUDE_SUBSTACK_BRIEF` — default `false` (opt-in `true` for local/residential runs; Substack blocks GitHub Actions runner IPs)
 - `ALERT_ON_UPDATES` — default `false` (set `true` to re-alert with `[Updated]` when `updated_at` advances)
 - `MAX_ITEM_AGE_DAYS` — default `14`
 - `DISPLAY_TIMEZONE` — default `Asia/Tokyo`
 
 ### First-Run Baselining & Pausing
 
-- On the very first run against an empty `alert-state` branch, the workflow automatically baselines all current items from `epoch_atom` and `epoch_substack` into `state.json` without emailing. Subsequent runs email only newly published items.
+- On the very first run against an empty `alert-state` branch, the workflow automatically baselines all current items from enabled sources (`epoch_atom` by default) into `state.json` without emailing. Subsequent runs email only newly published items.
 - To pause scheduled alerts temporarily without disabling the workflow, set the repository variable `ALERTS_PAUSED=true`.

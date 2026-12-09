@@ -60,7 +60,8 @@ jobs:
           OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL || '' }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-5-nano' }}
           OPENAI_REASONING_EFFORT: ${{ vars.OPENAI_REASONING_EFFORT || 'low' }}
-          INCLUDE_SUBSTACK_BRIEF: ${{ vars.INCLUDE_SUBSTACK_BRIEF || 'true' }}
+          OPENAI_MAX_OUTPUT_TOKENS: ${{ vars.OPENAI_MAX_OUTPUT_TOKENS || '1500' }}
+          INCLUDE_SUBSTACK_BRIEF: ${{ vars.INCLUDE_SUBSTACK_BRIEF || 'false' }}
           ALERT_ON_UPDATES: ${{ vars.ALERT_ON_UPDATES || 'false' }}
           MAX_ITEM_AGE_DAYS: ${{ vars.MAX_ITEM_AGE_DAYS || '14' }}
           DISPLAY_TIMEZONE: ${{ vars.DISPLAY_TIMEZONE || 'Asia/Tokyo' }}

@@ -369,3 +369,25 @@ def test_chat_completions_retries_when_finish_reason_is_length() -> None:
     assert res.what_happened == "Complete chat summary."
     assert len(fake_client.chat.completions.calls) == 2
     assert fake_client.chat.completions.calls[1]["max_tokens"] == 1500
+
+
+def test_summarizer_logs_safe_warning_and_redacts_secrets_on_fallback(caplog) -> None:
+    class FakeAuthError(RuntimeError):
+        status_code = 401
+        code = "invalid_api_key"
+
+    def fail_handler(req):
+        raise FakeAuthError("Incorrect API key provided: sk-secret1234567890abcdef")
+
+    fake_client = SimpleNamespace(responses=_FakeResponsesAPI(fail_handler))
+    settings = Settings(openai_api_key="sk-secret1234567890abcdef", openai_model="gpt-5-nano")
+    with caplog.at_level("WARNING", logger="src.summarizer"):
+        res = ArticleSummarizer(settings, client=fake_client).summarize(_sample_item(), _sample_extracted())
+
+    assert res.method == "fallback_excerpt"
+    warning_text = "\n".join(rec.getMessage() for rec in caplog.records)
+    assert "error_type=FakeAuthError" in warning_text
+    assert "status_code=401" in warning_text
+    assert "code=invalid_api_key" in warning_text
+    assert "[REDACTED]" in warning_text
+    assert "sk-secret1234567890abcdef" not in warning_text

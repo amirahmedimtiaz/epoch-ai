@@ -2,12 +2,19 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import re
 from typing import Any
 from urllib.parse import urlparse
 
 from .config import Settings
 from .models import EpochItem, ExtractedContent, SummaryResult
+
+logger = logging.getLogger(__name__)
+
+_SECRET_REDACT_RE = re.compile(
+    r"(?i)(?:sk-[a-z0-9_-]{8,}|bearer\s+[a-z0-9._-]{8,}|api[_-]?key\s*[:=]\s*[^\s,;\"']+)"
+)
 
 _SYSTEM_INSTRUCTIONS = (
     "You are a concise, technically accurate AI research editor summarizing official Epoch AI "
@@ -321,20 +328,51 @@ def _is_custom_base_url(base_url: str | None) -> bool:
     return bool(host) and host != "api.openai.com"
 
 
+def _format_usage_meta(response: Any) -> str:
+    usage = getattr(response, "usage", None)
+    if usage is None:
+        return "usage=unknown"
+    out_tokens = getattr(usage, "output_tokens", None)
+    details = getattr(usage, "output_tokens_details", None)
+    reasoning_tokens = getattr(details, "reasoning_tokens", None) if details is not None else None
+    parts: list[str] = []
+    if out_tokens is not None:
+        parts.append(f"output_tokens={out_tokens}")
+    if reasoning_tokens is not None:
+        parts.append(f"reasoning_tokens={reasoning_tokens}")
+    return ", ".join(parts) if parts else "usage=present"
+
+
+def _safe_exc_meta(exc: Exception) -> str:
+    parts = [f"error_type={type(exc).__name__}"]
+    status_code = getattr(exc, "status_code", None)
+    if status_code is not None:
+        parts.append(f"status_code={status_code}")
+    code = getattr(exc, "code", None)
+    if code:
+        parts.append(f"code={code}")
+    raw_msg = _clean_whitespace(str(exc))
+    if raw_msg:
+        scrubbed = _SECRET_REDACT_RE.sub("[REDACTED]", raw_msg)
+        parts.append(f"detail={scrubbed[:180]}")
+    return ", ".join(parts)
+
+
 class ArticleSummarizer:
     """Summarize Epoch AI publications with OpenAI Responses API and zero-drop fallback."""
 
     def __init__(self, settings: Settings, *, client: object | None = None) -> None:
         self.settings = settings
         self.client = client
-        if self.client is None and self.settings.openai_api_key:
+        api_key = (self.settings.openai_api_key or "").strip()
+        if self.client is None and api_key:
             try:
                 from openai import OpenAI
             except ImportError:  # pragma: no cover
                 self.client = None
                 return
             kwargs: dict[str, Any] = {
-                "api_key": self.settings.openai_api_key,
+                "api_key": api_key,
                 "timeout": float(max(30, self.settings.request_timeout_seconds)),
                 "max_retries": 2,
             }
@@ -440,21 +478,48 @@ class ArticleSummarizer:
         raw_text = _extract_responses_text(response)
         parsed = parse_structured_summary(raw_text)
         incomplete_reason = getattr(getattr(response, "incomplete_details", None), "reason", None)
+        final_resp = response
+        final_text = raw_text
+        final_incomplete = incomplete_reason
 
         if incomplete_reason == "max_output_tokens":
+            retry_tokens = min(4000, self.settings.openai_max_output_tokens * 3)
+            logger.warning(
+                "OpenAI responses truncated (model=%s, incomplete_reason=%s, %s); retrying with max_output_tokens=%d",
+                self.settings.openai_model,
+                incomplete_reason,
+                _format_usage_meta(response),
+                retry_tokens,
+            )
             retry_req = dict(request)
-            retry_req["max_output_tokens"] = min(4000, self.settings.openai_max_output_tokens * 3)
+            retry_req["max_output_tokens"] = retry_tokens
             try:
                 retry_resp = self._call_responses(retry_req)
                 retry_text = _extract_responses_text(retry_resp)
                 retry_parsed = parse_structured_summary(retry_text)
+                final_resp = retry_resp
+                final_text = retry_text
+                final_incomplete = getattr(getattr(retry_resp, "incomplete_details", None), "reason", None)
                 if retry_parsed is not None:
                     parsed = retry_parsed
-            except Exception:
+            except Exception as exc:
+                logger.warning(
+                    "OpenAI responses retry failed (model=%s, %s)",
+                    self.settings.openai_model,
+                    _safe_exc_meta(exc),
+                )
                 if parsed is None:
                     raise
 
         if parsed is None:
+            logger.warning(
+                "OpenAI responses returned unparseable/empty summary (model=%s, status=%s, incomplete_reason=%s, text_len=%d, %s); falling back",
+                self.settings.openai_model,
+                getattr(final_resp, "status", None),
+                final_incomplete,
+                len(final_text),
+                _format_usage_meta(final_resp),
+            )
             return None
 
         what_happened, key_details, why_it_matters = parsed
@@ -494,17 +559,35 @@ class ArticleSummarizer:
 
         if finish_reason == "length":
             retry_tokens = min(4000, self.settings.openai_max_output_tokens * 3)
+            logger.warning(
+                "OpenAI chat completions truncated (model=%s, finish_reason=%s); retrying with max_tokens=%d",
+                self.settings.openai_model,
+                finish_reason,
+                retry_tokens,
+            )
             try:
                 retry_resp = self._call_chat_completions(prompt, max_tokens=retry_tokens)
-                retry_text, _ = _extract_chat_text(retry_resp)
+                retry_text, finish_reason = _extract_chat_text(retry_resp)
                 retry_parsed = parse_structured_summary(retry_text)
                 if retry_parsed is not None:
                     parsed = retry_parsed
-            except Exception:
+                    raw_text = retry_text
+            except Exception as exc:
+                logger.warning(
+                    "OpenAI chat completions retry failed (model=%s, %s)",
+                    self.settings.openai_model,
+                    _safe_exc_meta(exc),
+                )
                 if parsed is None:
                     raise
 
         if parsed is None:
+            logger.warning(
+                "OpenAI chat completions returned unparseable/empty summary (model=%s, finish_reason=%s, text_len=%d); falling back",
+                self.settings.openai_model,
+                finish_reason,
+                len(raw_text),
+            )
             return None
 
         what_happened, key_details, why_it_matters = parsed
@@ -525,7 +608,7 @@ class ArticleSummarizer:
                 if part and part.strip()
             )
         )
-        if not self.settings.openai_api_key or self.client is None or len(source_material) < 40:
+        if not (self.settings.openai_api_key or "").strip() or self.client is None or len(source_material) < 40:
             return build_fallback_summary(item, extracted)
 
         prompt = self._build_prompt(item, extracted)
@@ -543,7 +626,12 @@ class ArticleSummarizer:
                 result = self._summarize_via_responses(item, prompt, custom_base_url=custom_base)
                 if result is not None:
                     return result
-            except Exception:
+            except Exception as exc:
+                logger.warning(
+                    "OpenAI responses API failed (model=%s, %s); falling back",
+                    self.settings.openai_model,
+                    _safe_exc_meta(exc),
+                )
                 if not (custom_base and has_chat):
                     return build_fallback_summary(item, extracted)
 
@@ -552,7 +640,12 @@ class ArticleSummarizer:
                 result = self._summarize_via_chat_completions(prompt)
                 if result is not None:
                     return result
-            except Exception:
+            except Exception as exc:
+                logger.warning(
+                    "OpenAI chat completions API failed (model=%s, %s); falling back",
+                    self.settings.openai_model,
+                    _safe_exc_meta(exc),
+                )
                 return build_fallback_summary(item, extracted)
 
         return build_fallback_summary(item, extracted)

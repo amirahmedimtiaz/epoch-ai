@@ -301,7 +301,11 @@ def test_parse_substack_rss_non_brief_mode_still_excludes_epoch_cross_posts() ->
 
 
 def test_fetch_all_sources_isolates_substack_and_atom_failures() -> None:
-    settings = Settings()
+    defaults = Settings()
+    assert defaults.include_substack_brief is False
+    assert defaults.openai_max_output_tokens == 1500
+
+    settings = Settings(include_substack_brief=True)
 
     # 1. Both succeed
     client_ok = FakeHttpClient({
@@ -349,7 +353,7 @@ def test_load_settings_and_env_parsing(monkeypatch: pytest.MonkeyPatch, tmp_path
         "EMAIL_SENDER=sender@example.com\n"
         "EMAIL_PASSWORD=app-pass\n"
         "EMAIL_RECEIVER=a@example.com, b@example.com , \n"
-        "INCLUDE_SUBSTACK_BRIEF=false\n"
+        "INCLUDE_SUBSTACK_BRIEF=true\n"
         "ALERT_ON_UPDATES=true\n"
         "MAX_ITEM_AGE_DAYS=21\n"
         "OPENAI_BASE_URL=https://openrouter.ai/api/v1\n",
@@ -363,6 +367,7 @@ def test_load_settings_and_env_parsing(monkeypatch: pytest.MonkeyPatch, tmp_path
         "ALERT_ON_UPDATES",
         "MAX_ITEM_AGE_DAYS",
         "OPENAI_BASE_URL",
+        "OPENAI_MAX_OUTPUT_TOKENS",
         "DRY_RUN",
     ):
         monkeypatch.delenv(var, raising=False)
@@ -370,7 +375,8 @@ def test_load_settings_and_env_parsing(monkeypatch: pytest.MonkeyPatch, tmp_path
     settings = load_settings(env_file=env_file, require_email=True)
     assert settings.email_sender == "sender@example.com"
     assert settings.email_receivers == ["a@example.com", "b@example.com"]
-    assert settings.include_substack_brief is False
+    assert settings.include_substack_brief is True
+    assert settings.openai_max_output_tokens == 1500
     assert settings.alert_on_updates is True
     assert settings.max_item_age_days == 21
     assert settings.openai_base_url == "https://openrouter.ai/api/v1"
