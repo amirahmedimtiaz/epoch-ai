@@ -107,16 +107,6 @@
       "updated_at": "2026-10-07T00:00:00+00:00",
       "url": "https://epoch.ai/data-insights/cyber-incidents-flat-since-fable-5"
     },
-    "https://epoch.ai/data-insights/ebr-bench-learning-from-practice": {
-      "category": "Data Insight",
-      "first_seen_at": "2026-12-09T11:16:47.851254+00:00",
-      "published_at": "2026-12-07T00:00:00+00:00",
-      "source": "epoch_atom",
-      "status": "sent",
-      "title": "AI can now learn from practice almost as much as humans on EBR-bench",
-      "updated_at": "2026-12-07T00:00:00+00:00",
-      "url": "https://epoch.ai/data-insights/ebr-bench-learning-from-practice"
-    },
     "https://epoch.ai/data-insights/eci-frontier-trend": {
       "category": "Data Insight",
       "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
@@ -515,13 +505,6 @@
       "last_error": "",
       "last_health_alert_at": null,
       "last_ok_at": "2026-12-09T11:15:27.177114+00:00"
-    },
-    "epoch_substack": {
-      "alert_active": false,
-      "consecutive_failures": 2,
-      "last_error": "GET https://epochai.substack.com/feed failed after 3 attempts: requests: Cloudflare challenge (HTTP 403)",
-      "last_health_alert_at": null,
-      "last_ok_at": null
     }
   }
 }
