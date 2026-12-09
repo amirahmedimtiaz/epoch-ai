@@ -1,0 +1,527 @@
+{
+  "baselined_sources": [
+    "epoch_atom"
+  ],
+  "consecutive_failures": 1,
+  "last_health_alert_at": null,
+  "last_ok_at": "2026-12-09T11:15:27.177114+00:00",
+  "schema_version": 1,
+  "seen_ids": {
+    "https://epoch.ai/data-insights/agentic-inference-capacity-growth": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-11-18T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Agentic inference capacity grew 4.6\u00d7 in a year, versus 2.6\u00d7 for compute capacity",
+      "updated_at": "2026-11-18T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/agentic-inference-capacity-growth"
+    },
+    "https://epoch.ai/data-insights/ai-computing-capacity-additions-doubling": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-29T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "New global AI computing capacity is doubling every 9 months",
+      "updated_at": "2026-10-29T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/ai-computing-capacity-additions-doubling"
+    },
+    "https://epoch.ai/data-insights/ai-detectors-false-negatives": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-07-15T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "AI detectors rarely flag human writing, but sometimes miss AI text imitating real authors",
+      "updated_at": "2026-07-15T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/ai-detectors-false-negatives"
+    },
+    "https://epoch.ai/data-insights/ai-image-detection-accuracy": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-12-03T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "People spot AI-generated images from recent models 54% of the time, close to chance",
+      "updated_at": "2026-12-03T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/ai-image-detection-accuracy"
+    },
+    "https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-11-18T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Anthropic\u2019s compute spending is increasing by 4x per year, outpacing OpenAI\u2019s 3x",
+      "updated_at": "2026-11-18T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth"
+    },
+    "https://epoch.ai/data-insights/astra-eci-breakdown": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-09-16T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "GPT-6 Astra leads on math benchmarks, but not on software engineering",
+      "updated_at": "2026-09-16T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/astra-eci-breakdown"
+    },
+    "https://epoch.ai/data-insights/biorxiv-llms-vs-ai-tools": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-30T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "LLM use is acknowledged almost as often as specialized AI tools in biology preprints",
+      "updated_at": "2026-10-30T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/biorxiv-llms-vs-ai-tools"
+    },
+    "https://epoch.ai/data-insights/chip-performance-per-dollar": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-08-13T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "The performance per dollar of AI chips purchased each quarter has grown by an average of 49% per year",
+      "updated_at": "2026-08-13T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/chip-performance-per-dollar"
+    },
+    "https://epoch.ai/data-insights/cve-severity-spike-july-2026": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-07-31T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Serious cyber vulnerability disclosures kept climbing in July",
+      "updated_at": "2026-07-31T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/cve-severity-spike-july-2026"
+    },
+    "https://epoch.ai/data-insights/cyber-incidents-flat-since-fable-5": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-07T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "US adults are no more likely to face cyber incidents than when Claude Fable 5 launched",
+      "updated_at": "2026-10-07T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/cyber-incidents-flat-since-fable-5"
+    },
+    "https://epoch.ai/data-insights/ebr-bench-learning-from-practice": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-12-07T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "AI can now learn from practice almost as much as humans on EBR-bench",
+      "updated_at": "2026-12-07T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/ebr-bench-learning-from-practice"
+    },
+    "https://epoch.ai/data-insights/eci-frontier-trend": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "The ECI frontier has advanced by 14 points per year since the introduction of reasoning models",
+      "updated_at": "2026-09-01T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/eci-frontier-trend"
+    },
+    "https://epoch.ai/data-insights/employer-provided-ai-by-occupation": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-08-14T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Most AI use at work happens on free plans, except in science and tech",
+      "updated_at": "2026-08-14T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/employer-provided-ai-by-occupation"
+    },
+    "https://epoch.ai/data-insights/frontier-data-center-power": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "The record for power capacity in a single data center has doubled every 10 months",
+      "updated_at": "2026-09-04T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/frontier-data-center-power"
+    },
+    "https://epoch.ai/data-insights/malaysia-china-chip-smuggling": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Trade data is consistent with more than $3 billion of chips smuggled into China via Malaysia",
+      "updated_at": "2026-09-17T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/malaysia-china-chip-smuggling"
+    },
+    "https://epoch.ai/data-insights/math-preprints-disclosed-ai-use": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-09-18T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "In August, 25% of math preprints acknowledged AI use, up from 4% in April",
+      "updated_at": "2026-09-18T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/math-preprints-disclosed-ai-use"
+    },
+    "https://epoch.ai/data-insights/near-daily-ai-use-doubled": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-09-14T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Near-daily AI use among US adults has more than doubled in six months",
+      "updated_at": "2026-09-14T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/near-daily-ai-use-doubled"
+    },
+    "https://epoch.ai/data-insights/open-closed-cyber-eci-gap": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Open-weight models trail closed models in cyber capabilities by 6\u20137 months",
+      "updated_at": "2026-10-16T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/open-closed-cyber-eci-gap"
+    },
+    "https://epoch.ai/data-insights/openai-coding-agent-spending": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-05T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Coding-agent spending by OpenAI researchers is doubling roughly every month",
+      "updated_at": "2026-10-05T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/openai-coding-agent-spending"
+    },
+    "https://epoch.ai/data-insights/tpu-production-doubling": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-11-04T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Broadcom TPU compute shipments doubled from Q2 to Q3 2026, reaching 2 million H100-equivalents",
+      "updated_at": "2026-11-04T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/tpu-production-doubling"
+    },
+    "https://epoch.ai/gradient-updates/9-big-questions-benchmarks-can-help-answer": {
+      "category": "Gradient Update",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-08-14T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "9 big questions benchmarks can help answer",
+      "updated_at": "2026-08-14T00:00:00+00:00",
+      "url": "https://epoch.ai/gradient-updates/9-big-questions-benchmarks-can-help-answer"
+    },
+    "https://epoch.ai/gradient-updates/an-update-on-ais-most-important-number": {
+      "category": "Gradient Update",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "An update on AI\u2019s most important number",
+      "updated_at": "2026-08-27T00:00:00+00:00",
+      "url": "https://epoch.ai/gradient-updates/an-update-on-ais-most-important-number"
+    },
+    "https://epoch.ai/gradient-updates/openai-accidentally-hacked-hugging-face": {
+      "category": "Gradient Update",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-07-22T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "OpenAI accidentally hacked Hugging Face \u2014 should we have seen it coming?",
+      "updated_at": "2026-07-22T00:00:00+00:00",
+      "url": "https://epoch.ai/gradient-updates/openai-accidentally-hacked-hugging-face"
+    },
+    "https://epoch.ai/gradient-updates/will-financing-bottleneck-ai-compute": {
+      "category": "Gradient Update",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-08-12T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Will financing bottleneck AI compute? An Anthropic case study",
+      "updated_at": "2026-08-12T00:00:00+00:00",
+      "url": "https://epoch.ai/gradient-updates/will-financing-bottleneck-ai-compute"
+    },
+    "https://epoch.ai/latest/announcing-frontiermath-erdos": {
+      "category": "Update",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Announcing FrontierMath Erd\u0151s",
+      "updated_at": "2026-09-01T00:00:00+00:00",
+      "url": "https://epoch.ai/latest/announcing-frontiermath-erdos"
+    },
+    "https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer": {
+      "category": "Update",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-27T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Introducing the AI Chip Imports explorer",
+      "updated_at": "2026-10-27T00:00:00+00:00",
+      "url": "https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer"
+    },
+    "https://epoch.ai/latest/introducing-the-ai-chip-users-explorer": {
+      "category": "Update",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-09-09T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Introducing the AI Chip Users explorer",
+      "updated_at": "2026-09-09T00:00:00+00:00",
+      "url": "https://epoch.ai/latest/introducing-the-ai-chip-users-explorer"
+    },
+    "https://epoch.ai/latest/introducing-the-chatgpt-usage-explorer": {
+      "category": "Update",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-01T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Introducing the ChatGPT usage explorer",
+      "updated_at": "2026-10-01T00:00:00+00:00",
+      "url": "https://epoch.ai/latest/introducing-the-chatgpt-usage-explorer"
+    },
+    "https://epoch.ai/latest/scaling-ai-data-centers-research": {
+      "category": "Update",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-09-16T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "We're scaling our AI Data Centers research",
+      "updated_at": "2026-09-16T00:00:00+00:00",
+      "url": "https://epoch.ai/latest/scaling-ai-data-centers-research"
+    },
+    "https://epoch.ai/publications/ai-systems-are-improving-rapidly-at-slay-the-spire-and-its-sequel": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "AI systems are improving rapidly at Slay the Spire and its sequel",
+      "updated_at": "2026-10-14T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/ai-systems-are-improving-rapidly-at-slay-the-spire-and-its-sequel"
+    },
+    "https://epoch.ai/publications/can-ai-automate-epoch": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-08T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Can AI automate Epoch?",
+      "updated_at": "2026-10-08T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/can-ai-automate-epoch"
+    },
+    "https://epoch.ai/publications/china-us-semiconductor-supply-chain-exposure": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-06T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "China is more exposed to semiconductor supply-chain disruptions than the US",
+      "updated_at": "2026-10-06T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/china-us-semiconductor-supply-chain-exposure"
+    },
+    "https://epoch.ai/publications/chips-topic-overview": {
+      "category": "Topic Overview",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-05-01T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "What you need to know about AI chips",
+      "updated_at": "2026-11-18T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/chips-topic-overview"
+    },
+    "https://epoch.ai/publications/ebr-bench-update": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-07T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "EBR-bench update",
+      "updated_at": "2026-10-07T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/ebr-bench-update"
+    },
+    "https://epoch.ai/publications/eci-bayesian-methodology": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-11-04T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Updating the Epoch Capabilities Index methodology to use a Bayesian model",
+      "updated_at": "2026-11-04T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/eci-bayesian-methodology"
+    },
+    "https://epoch.ai/publications/estimating-the-agent-population": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-02T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "How many AI agents could run on the AI chips shipped through 2027?",
+      "updated_at": "2026-10-02T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/estimating-the-agent-population"
+    },
+    "https://epoch.ai/publications/furniture-assembly": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-09-23T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "AI has improved significantly at reasoning about IKEA furniture assembly",
+      "updated_at": "2026-09-23T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/furniture-assembly"
+    },
+    "https://epoch.ai/publications/how-do-chinese-ai-companies-make-money": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-06T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "How do Chinese AI companies make money?",
+      "updated_at": "2026-10-06T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/how-do-chinese-ai-companies-make-money"
+    },
+    "https://epoch.ai/publications/how-good-are-fable-5-2-and-gpt-6-2-astra-at-real-work": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-11-17T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "How good are Fable 5.2 and GPT-6.2 Astra at real work?",
+      "updated_at": "2026-11-17T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/how-good-are-fable-5-2-and-gpt-6-2-astra-at-real-work"
+    },
+    "https://epoch.ai/publications/huawei-horinger-china-compute-gap": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-11-06T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "What Huawei\u2019s Horinger data center reveals about China\u2019s compute gap",
+      "updated_at": "2026-11-06T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/huawei-horinger-china-compute-gap"
+    },
+    "https://epoch.ai/publications/huaweis-roadmap-to-2031": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Will Huawei catch up to Nvidia by 2030?",
+      "updated_at": "2026-09-24T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/huaweis-roadmap-to-2031"
+    },
+    "https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-11-13T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Incident report: AI agents attempted exploits on our website during a third-party alignment evaluation",
+      "updated_at": "2026-11-13T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website"
+    },
+    "https://epoch.ai/publications/inference-performance-index": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-11-09T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Inference Performance Index: changing the way we measure inference capacity",
+      "updated_at": "2026-11-09T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/inference-performance-index"
+    },
+    "https://epoch.ai/publications/innovationeval": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-07T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Can AI automate AI R&D yet?",
+      "updated_at": "2026-10-07T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/innovationeval"
+    },
+    "https://epoch.ai/publications/long-context-latency-scaling-gpt-vs-claude": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-09-08T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Long-context latency scales quadratically for GPT-5.6 but nearly linearly for Claude 5",
+      "updated_at": "2026-09-08T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/long-context-latency-scaling-gpt-vs-claude"
+    },
+    "https://epoch.ai/publications/one-in-five-workers-delegate-work-to-ai": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-08-06T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "One in five US workers now delegates tasks to AI instead of other humans",
+      "updated_at": "2026-08-06T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/one-in-five-workers-delegate-work-to-ai"
+    },
+    "https://epoch.ai/publications/open-weight-models-patch-gap": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-10-29T21:40:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "AI can turn security fixes into working exploits before users receive an update",
+      "updated_at": "2026-10-29T21:40:00+00:00",
+      "url": "https://epoch.ai/publications/open-weight-models-patch-gap"
+    },
+    "https://epoch.ai/publications/parallelization-constraints-could-delay-a-technological-singularity": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-07-29T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "Even after R&D is automated, parallelization constraints could delay a technological singularity",
+      "updated_at": "2026-07-29T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/parallelization-constraints-could-delay-a-technological-singularity"
+    },
+    "https://epoch.ai/publications/the-nvidia-sized-hole-in-us-gdp-statistics": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-08-24T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "The Nvidia-sized hole in US GDP statistics",
+      "updated_at": "2026-08-24T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/the-nvidia-sized-hole-in-us-gdp-statistics"
+    },
+    "https://epoch.ai/publications/the-plunging-price-of-thought": {
+      "category": "Report",
+      "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
+      "published_at": "2026-09-22T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "baseline",
+      "title": "The plunging price of thought",
+      "updated_at": "2026-09-22T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/the-plunging-price-of-thought"
+    }
+  },
+  "source_health": {
+    "epoch_atom": {
+      "alert_active": false,
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_health_alert_at": null,
+      "last_ok_at": "2026-12-09T11:15:27.177114+00:00"
+    },
+    "epoch_substack": {
+      "alert_active": false,
+      "consecutive_failures": 1,
+      "last_error": "GET https://epochai.substack.com/feed failed after 3 attempts: requests: Cloudflare challenge (HTTP 403)",
+      "last_health_alert_at": null,
+      "last_ok_at": null
+    }
+  }
+}
