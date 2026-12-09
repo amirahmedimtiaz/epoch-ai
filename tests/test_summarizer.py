@@ -391,3 +391,12 @@ def test_summarizer_logs_safe_warning_and_redacts_secrets_on_fallback(caplog) ->
     assert "code=invalid_api_key" in warning_text
     assert "[REDACTED]" in warning_text
     assert "sk-secret1234567890abcdef" not in warning_text
+
+
+def test_summarizer_ignores_empty_openai_base_url_env(monkeypatch) -> None:
+    monkeypatch.setenv("OPENAI_BASE_URL", "")
+    settings = Settings(openai_api_key="sk-test", openai_base_url=None)
+    summarizer = ArticleSummarizer(settings)
+    assert summarizer.client is not None
+    base_url = str(getattr(summarizer.client, "base_url", ""))
+    assert base_url.startswith("https://api.openai.com/v1")

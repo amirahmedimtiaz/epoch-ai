@@ -355,6 +355,10 @@ def _safe_exc_meta(exc: Exception) -> str:
     if raw_msg:
         scrubbed = _SECRET_REDACT_RE.sub("[REDACTED]", raw_msg)
         parts.append(f"detail={scrubbed[:180]}")
+    cause = getattr(exc, "__cause__", None)
+    if cause is not None:
+        cause_msg = _SECRET_REDACT_RE.sub("[REDACTED]", _clean_whitespace(str(cause)))
+        parts.append(f"cause={type(cause).__name__}:{cause_msg[:120]}")
     return ", ".join(parts)
 
 
@@ -373,11 +377,10 @@ class ArticleSummarizer:
                 return
             kwargs: dict[str, Any] = {
                 "api_key": api_key,
+                "base_url": (self.settings.openai_base_url or "").strip() or "https://api.openai.com/v1",
                 "timeout": float(max(30, self.settings.request_timeout_seconds)),
                 "max_retries": 2,
             }
-            if self.settings.openai_base_url:
-                kwargs["base_url"] = self.settings.openai_base_url
             self.client = OpenAI(**kwargs)
 
     def _build_prompt(self, item: EpochItem, extracted: ExtractedContent) -> str:
