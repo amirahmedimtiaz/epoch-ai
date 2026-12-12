@@ -4,7 +4,7 @@
   ],
   "consecutive_failures": 0,
   "last_health_alert_at": null,
-  "last_ok_at": "2026-12-11T08:00:00+00:00",
+  "last_ok_at": "2026-12-12T01:00:00+00:00",
   "schema_version": 1,
   "seen_ids": {
     "https://epoch.ai/data-insights/agentic-inference-capacity-growth": {
@@ -46,6 +46,16 @@
       "title": "People spot AI-generated images from recent models 54% of the time, close to chance",
       "updated_at": "2026-12-03T00:00:00+00:00",
       "url": "https://epoch.ai/data-insights/ai-image-detection-accuracy"
+    },
+    "https://epoch.ai/data-insights/anthropic-life-sciences-hiring": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-12T01:50:56.519859+00:00",
+      "published_at": "2026-12-11T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "sent",
+      "title": "Anthropic\u2019s life sciences job postings have grown 6\u00d7 since March",
+      "updated_at": "2026-12-11T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/anthropic-life-sciences-hiring"
     },
     "https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth": {
       "category": "Data Insight",
@@ -524,7 +534,7 @@
       "consecutive_failures": 0,
       "last_error": "",
       "last_health_alert_at": null,
-      "last_ok_at": "2026-12-11T08:00:00+00:00"
+      "last_ok_at": "2026-12-12T01:00:00+00:00"
     }
   }
 }
