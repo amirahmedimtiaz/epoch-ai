@@ -4,7 +4,7 @@
   ],
   "consecutive_failures": 0,
   "last_health_alert_at": null,
-  "last_ok_at": "2026-12-14T10:00:00+00:00",
+  "last_ok_at": "2026-12-15T08:00:00+00:00",
   "schema_version": 1,
   "seen_ids": {
     "https://epoch.ai/data-insights/agentic-inference-capacity-growth": {
@@ -26,6 +26,16 @@
       "title": "New global AI computing capacity is doubling every 9 months",
       "updated_at": "2026-10-29T00:00:00+00:00",
       "url": "https://epoch.ai/data-insights/ai-computing-capacity-additions-doubling"
+    },
+    "https://epoch.ai/data-insights/ai-data-center-build-times": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-15T08:29:05.447371+00:00",
+      "published_at": "2026-12-14T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "sent",
+      "title": "Large AI data centers reach 100 MW in a median of 2.5 years, but timelines vary widely",
+      "updated_at": "2026-12-14T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/ai-data-center-build-times"
     },
     "https://epoch.ai/data-insights/ai-detectors-false-negatives": {
       "category": "Data Insight",
@@ -86,6 +96,16 @@
       "title": "LLM use is acknowledged almost as often as specialized AI tools in biology preprints",
       "updated_at": "2026-10-30T00:00:00+00:00",
       "url": "https://epoch.ai/data-insights/biorxiv-llms-vs-ai-tools"
+    },
+    "https://epoch.ai/data-insights/china-chip-smuggling-shrinking-share": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-15T08:29:05.447371+00:00",
+      "published_at": "2026-12-14T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "sent",
+      "title": "Chips smuggled to China are a shrinking share of global compute after peaking in early 2025",
+      "updated_at": "2026-12-14T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/china-chip-smuggling-shrinking-share"
     },
     "https://epoch.ai/data-insights/chip-performance-per-dollar": {
       "category": "Data Insight",
@@ -186,6 +206,16 @@
       "title": "In August, 25% of math preprints acknowledged AI use, up from 4% in April",
       "updated_at": "2026-09-18T00:00:00+00:00",
       "url": "https://epoch.ai/data-insights/math-preprints-disclosed-ai-use"
+    },
+    "https://epoch.ai/data-insights/naive-eci-frontier": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-15T08:29:05.447371+00:00",
+      "published_at": "2026-12-14T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "sent",
+      "title": "Faulty benchmarking could understate frontier AI progress",
+      "updated_at": "2026-12-14T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/naive-eci-frontier"
     },
     "https://epoch.ai/data-insights/near-daily-ai-use-doubled": {
       "category": "Data Insight",
@@ -534,7 +564,7 @@
       "consecutive_failures": 0,
       "last_error": "",
       "last_health_alert_at": null,
-      "last_ok_at": "2026-12-14T10:00:00+00:00"
+      "last_ok_at": "2026-12-15T08:00:00+00:00"
     }
   }
 }
