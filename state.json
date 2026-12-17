@@ -4,7 +4,7 @@
   ],
   "consecutive_failures": 0,
   "last_health_alert_at": null,
-  "last_ok_at": "2026-12-17T16:00:00+00:00",
+  "last_ok_at": "2026-12-17T21:00:00+00:00",
   "schema_version": 1,
   "seen_ids": {
     "https://epoch.ai/data-insights/agentic-inference-capacity-growth": {
@@ -246,6 +246,16 @@
       "title": "Coding-agent spending by OpenAI researchers is doubling roughly every month",
       "updated_at": "2026-10-05T00:00:00+00:00",
       "url": "https://epoch.ai/data-insights/openai-coding-agent-spending"
+    },
+    "https://epoch.ai/data-insights/slay-the-spire-2-dread-mode": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-17T21:04:50.467128+00:00",
+      "published_at": "2026-12-17T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "sent",
+      "title": "GPT-6.3 Astra beats average human players in Slay the Spire 2's Dread Mode, but trails the top human",
+      "updated_at": "2026-12-17T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/slay-the-spire-2-dread-mode"
     },
     "https://epoch.ai/data-insights/tpu-production-doubling": {
       "category": "Data Insight",
@@ -574,7 +584,7 @@
       "consecutive_failures": 0,
       "last_error": "",
       "last_health_alert_at": null,
-      "last_ok_at": "2026-12-17T16:00:00+00:00"
+      "last_ok_at": "2026-12-17T21:00:00+00:00"
     }
   }
 }
