@@ -4,7 +4,7 @@
   ],
   "consecutive_failures": 0,
   "last_health_alert_at": null,
-  "last_ok_at": "2026-12-17T03:00:00+00:00",
+  "last_ok_at": "2026-12-17T10:00:00+00:00",
   "schema_version": 1,
   "seen_ids": {
     "https://epoch.ai/data-insights/agentic-inference-capacity-growth": {
@@ -574,7 +574,7 @@
       "consecutive_failures": 0,
       "last_error": "",
       "last_health_alert_at": null,
-      "last_ok_at": "2026-12-17T03:00:00+00:00"
+      "last_ok_at": "2026-12-17T10:00:00+00:00"
     }
   }
 }
