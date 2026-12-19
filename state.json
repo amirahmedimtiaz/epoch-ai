@@ -4,7 +4,7 @@
   ],
   "consecutive_failures": 0,
   "last_health_alert_at": null,
-  "last_ok_at": "2026-12-19T01:00:00+00:00",
+  "last_ok_at": "2026-12-19T07:00:00+00:00",
   "schema_version": 1,
   "seen_ids": {
     "https://epoch.ai/data-insights/agentic-inference-capacity-growth": {
@@ -427,6 +427,16 @@
       "updated_at": "2026-10-02T00:00:00+00:00",
       "url": "https://epoch.ai/publications/estimating-the-agent-population"
     },
+    "https://epoch.ai/publications/evidence-of-distillation": {
+      "category": "Report",
+      "first_seen_at": "2026-12-19T07:42:09.938739+00:00",
+      "published_at": "2026-12-18T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "sent",
+      "title": "Evidence of distillation in AI models' outputs",
+      "updated_at": "2026-12-18T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/evidence-of-distillation"
+    },
     "https://epoch.ai/publications/furniture-assembly": {
       "category": "Report",
       "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
@@ -584,7 +594,7 @@
       "consecutive_failures": 0,
       "last_error": "",
       "last_health_alert_at": null,
-      "last_ok_at": "2026-12-19T01:00:00+00:00"
+      "last_ok_at": "2026-12-19T07:00:00+00:00"
     }
   }
 }
