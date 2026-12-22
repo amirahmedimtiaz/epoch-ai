@@ -4,7 +4,7 @@
   ],
   "consecutive_failures": 0,
   "last_health_alert_at": null,
-  "last_ok_at": "2026-12-22T14:00:00+00:00",
+  "last_ok_at": "2026-12-22T20:00:00+00:00",
   "schema_version": 1,
   "seen_ids": {
     "https://epoch.ai/data-insights/agentic-inference-capacity-growth": {
@@ -186,6 +186,16 @@
       "title": "The record for power capacity in a single data center has doubled every 10 months",
       "updated_at": "2026-09-04T00:00:00+00:00",
       "url": "https://epoch.ai/data-insights/frontier-data-center-power"
+    },
+    "https://epoch.ai/data-insights/laptop-open-models-eci-gap": {
+      "category": "Data Insight",
+      "first_seen_at": "2026-12-22T20:45:53.196558+00:00",
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "sent",
+      "title": "Frontier AI performance arrives in laptop-sized open models approximately 11 months later",
+      "updated_at": "2026-12-22T00:00:00+00:00",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
     },
     "https://epoch.ai/data-insights/malaysia-china-chip-smuggling": {
       "category": "Data Insight",
@@ -594,7 +604,7 @@
       "consecutive_failures": 0,
       "last_error": "",
       "last_health_alert_at": null,
-      "last_ok_at": "2026-12-22T14:00:00+00:00"
+      "last_ok_at": "2026-12-22T20:00:00+00:00"
     }
   }
 }
