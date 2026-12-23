@@ -4,7 +4,7 @@
   ],
   "consecutive_failures": 0,
   "last_health_alert_at": null,
-  "last_ok_at": "2026-12-23T15:00:00+00:00",
+  "last_ok_at": "2026-12-23T21:00:00+00:00",
   "schema_version": 1,
   "seen_ids": {
     "https://epoch.ai/data-insights/agentic-inference-capacity-growth": {
@@ -367,6 +367,16 @@
       "updated_at": "2026-10-01T00:00:00+00:00",
       "url": "https://epoch.ai/latest/introducing-the-chatgpt-usage-explorer"
     },
+    "https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout": {
+      "category": "Update",
+      "first_seen_at": "2026-12-23T21:12:45.637773+00:00",
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "sent",
+      "title": "Will Nvidia\u2019s Rubin accelerate the AI compute buildout?",
+      "updated_at": "2026-12-23T00:00:00+00:00",
+      "url": "https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout"
+    },
     "https://epoch.ai/latest/scaling-ai-data-centers-research": {
       "category": "Update",
       "first_seen_at": "2026-12-09T11:15:27.177114+00:00",
@@ -486,6 +496,16 @@
       "title": "How good are Fable 5.2 and GPT-6.2 Astra at real work?",
       "updated_at": "2026-11-17T00:00:00+00:00",
       "url": "https://epoch.ai/publications/how-good-are-fable-5-2-and-gpt-6-2-astra-at-real-work"
+    },
+    "https://epoch.ai/publications/how-us-adults-used-ai-2026-midterms": {
+      "category": "Report",
+      "first_seen_at": "2026-12-23T21:12:45.637773+00:00",
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "source": "epoch_atom",
+      "status": "sent",
+      "title": "How US adults used AI for the 2026 midterms",
+      "updated_at": "2026-12-23T00:00:00+00:00",
+      "url": "https://epoch.ai/publications/how-us-adults-used-ai-2026-midterms"
     },
     "https://epoch.ai/publications/huawei-horinger-china-compute-gap": {
       "category": "Report",
@@ -614,7 +634,7 @@
       "consecutive_failures": 0,
       "last_error": "",
       "last_health_alert_at": null,
-      "last_ok_at": "2026-12-23T15:00:00+00:00"
+      "last_ok_at": "2026-12-23T21:00:00+00:00"
     }
   }
 }
