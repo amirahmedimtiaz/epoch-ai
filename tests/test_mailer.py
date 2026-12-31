@@ -325,3 +325,12 @@ def test_unsafe_javascript_urls_rejected_in_primary_and_secondary_ctas() -> None
     assert "Read on Epoch AI" not in text
     assert "arXiv PDF" not in text
     assert "Watch on YouTube" not in text
+
+
+def test_deferred_alert(monkeypatch):
+    monkeypatch.setenv("DEFER_TO_CODEX", "1")
+    for method in ("fallback_excerpt", "fallback_link_only"):
+        for render in (render_item_html, render_item_text):
+            content = render(_sample_item(), ExtractedContent(text="x", word_count=1),
+                             _sample_summary(method=method))
+            assert "Codex summary pending." in content

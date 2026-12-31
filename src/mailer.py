@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from email.message import EmailMessage
 import hashlib
+import os
 from html import escape
 import re
 import smtplib
@@ -170,6 +171,8 @@ def _primary_cta_label(item: EpochItem) -> str:
 
 
 def _fallback_footnote(summary: SummaryResult) -> str:
+    if summary.method.startswith("fallback") and os.getenv("DEFER_TO_CODEX") == "1":
+        return "Codex summary pending. It will follow in this thread."
     if summary.method == "fallback_link_only":
         return "Full article text was unavailable at fetch time; open the official link directly."
     if summary.method.startswith("fallback"):
